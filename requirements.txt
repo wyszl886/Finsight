@@ -1,0 +1,7 @@
+pandas>=3.0
+pyarrow>=25.0
+streamlit>=1.65
+pydantic>=2.12
+openai>=1.0
+python-dotenv>=1.0
+pytest>=8.0
