@@ -1,0 +1,16 @@
+{"id":"m01","type":"clarify","turns":["想找便宜的股票，找5只","选低股价"],"expect_actions":["new","answer"],"expect_clarify":["便宜"],"gold":{"constraints":{"max_price":10},"limit":5}}
+{"id":"m02","type":"clarify","turns":["想找便宜的股票，找5只","选低市盈率"],"expect_actions":["new","answer"],"expect_clarify":["便宜"],"gold":{"conditions":[{"field":"pe","op":"lte","value":30}],"limit":5}}
+{"id":"m03","type":"clarify","turns":["找几只稳的股票","选低风险，找5只"],"expect_actions":["new","answer"],"expect_clarify":["稳","数量"],"gold":{"risk":{"exclude_high":true},"limit":5}}
+{"id":"m04","type":"clarify","turns":["按涨幅排序，找5只","按5日"],"expect_actions":["new","answer"],"expect_clarify":["涨幅周期"],"gold":{"ranking":{"by":"ret_5_pct","order":"desc"},"limit":5}}
+{"id":"m05","type":"clarify","turns":["市盈率低于30，找几只","只要5只"],"expect_actions":["new","answer"],"expect_clarify":["数量"],"gold":{"conditions":[{"field":"pe","op":"lte","value":30}],"limit":5}}
+{"id":"m06","type":"clarify","turns":["龙头股，找5只","综合得分前20%"],"expect_actions":["new","answer"],"expect_clarify":["龙头"],"gold":{"conditions":[{"field":"score_pct","op":"gte","value":80}],"limit":5}}
+{"id":"m07","type":"plain","turns":["市值50到500亿，ROE大于10，找5只"],"expect_actions":["new"],"expect_clarify":[],"gold":{"conditions":[{"field":"total_mv_yi","op":"between","value":[50,500]},{"field":"roe","op":"gte","value":10}],"limit":5}}
+{"id":"m08","type":"plain","turns":["半导体，按60日涨幅排序，找5只"],"expect_actions":["new"],"expect_clarify":[],"gold":{"universe":{"industries":["半导体"]},"ranking":{"by":"ret_60_pct","order":"desc"},"limit":5}}
+{"id":"m09","type":"revision","turns":["市盈率低于30，找10只","太贵了"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"pe","op":"lte","value":24}],"limit":10}}
+{"id":"m10","type":"revision","turns":["市盈率低于30，找5只","不要银行"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"universe":{"exclude_industries":["银行Ⅱ"]},"conditions":[{"field":"pe","op":"lte","value":30}],"limit":5}}
+{"id":"m11","type":"revision","turns":["半导体，找5只","按5日涨幅排序"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"universe":{"industries":["半导体"]},"ranking":{"by":"ret_5_pct","order":"desc"},"limit":5}}
+{"id":"m12","type":"revision","turns":["市盈率低于30，找10只","只要3只"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"pe","op":"lte","value":30}],"limit":3}}
+{"id":"m13","type":"revision","turns":["市盈率低于30，找5只","再加上ROE大于10"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"pe","op":"lte","value":30},{"field":"roe","op":"gte","value":10}],"limit":5}}
+{"id":"m14","type":"revision","turns":["市盈率低于30，ROE大于10，找5只","去掉市盈率条件"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"roe","op":"gte","value":10}],"limit":5}}
+{"id":"m15","type":"revision","turns":["市盈率低于30，找5只","不要风险太高的"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"pe","op":"lte","value":30}],"risk":{"exclude_high":true},"limit":5}}
+{"id":"m16","type":"mixed","turns":["想找便宜的股票，找10只","选低股价","再便宜点"],"expect_actions":["new","answer","revise"],"expect_clarify":["便宜"],"gold":{"constraints":{"max_price":8},"limit":10}}

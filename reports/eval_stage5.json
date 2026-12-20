@@ -1,0 +1,325 @@
+{
+  "summary": {
+    "n": 7,
+    "action_accuracy": 1.0,
+    "slot_f1": 1.0,
+    "slot_exact_rate": 1.0,
+    "exec_exact_rate": 1.0,
+    "exec_jaccard": 1.0,
+    "recall_trigger_accuracy": 1.0,
+    "preference_merge_accuracy": 1.0,
+    "source_display_rate": 1.0,
+    "no_silent_apply_rate": 1.0,
+    "backtest_eligible_rate": 0.8,
+    "backtest_reject_fundamental": true
+  },
+  "memory_rows": [
+    {
+      "id": "mem01",
+      "type": "recall",
+      "turn": "还是老样子，市盈率低于20，找5只",
+      "expect_action": "recall",
+      "action": "recall",
+      "action_ok": true,
+      "changes": [
+        "记忆偏好：预算 5000 元（来源：2026-12-15“我只有5000块，想找几只便宜又稳的股票”）",
+        "记忆偏好：排除高危风险（来源：2026-12-15“我只有5000块，想找几只便宜又稳的股票”）"
+      ],
+      "source_shown": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "budget:5000",
+        "cond:pe:lte:20",
+        "limit:5",
+        "risk:exclude_high"
+      ],
+      "predicted_slots": [
+        "budget:5000",
+        "cond:pe:lte:20",
+        "limit:5",
+        "risk:exclude_high"
+      ]
+    },
+    {
+      "id": "mem02",
+      "type": "recall",
+      "turn": "按之前偏好，创业板，找5只",
+      "expect_action": "recall",
+      "action": "recall",
+      "action_ok": true,
+      "changes": [
+        "记忆偏好：常排除行业 银行Ⅱ×1（来源：2026-12-15“不要银行，找5只”）"
+      ],
+      "source_shown": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "boards:gem",
+        "exclude_industry:银行Ⅱ",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "boards:gem",
+        "exclude_industry:银行Ⅱ",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "mem03",
+      "type": "recall",
+      "turn": "照旧，市盈率低于30，找5只",
+      "expect_action": "recall",
+      "action": "recall",
+      "action_ok": true,
+      "changes": [
+        "记忆偏好：排除持仓 300750（来源：2026-12-15“我已经有宁德时代了，找5只”）"
+      ],
+      "source_shown": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "holding:300750",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "holding:300750",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "mem04",
+      "type": "recall",
+      "turn": "老样子，按60日涨幅排序，找5只",
+      "expect_action": "recall",
+      "action": "recall",
+      "action_ok": true,
+      "changes": [
+        "记忆偏好：常排除行业 银行Ⅱ×2（来源：2026-12-15“不要银行，找5只”）"
+      ],
+      "source_shown": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "exclude_industry:银行Ⅱ",
+        "limit:5",
+        "rank:ret_60_pct:desc"
+      ],
+      "predicted_slots": [
+        "exclude_industry:银行Ⅱ",
+        "limit:5",
+        "rank:ret_60_pct:desc"
+      ]
+    },
+    {
+      "id": "mem05",
+      "type": "recall",
+      "turn": "还是老样子，银行，市盈率低于10，找5只",
+      "expect_action": "recall",
+      "action": "recall",
+      "action_ok": true,
+      "changes": [
+        "记忆偏好：预算 5000 元（来源：2026-12-15“我只有5000块，不要银行，找5只”）"
+      ],
+      "source_shown": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "budget:5000",
+        "cond:pe:lte:10",
+        "industry:银行Ⅱ",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "budget:5000",
+        "cond:pe:lte:10",
+        "industry:银行Ⅱ",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "mem06",
+      "type": "no_cue",
+      "turn": "市盈率低于20，找5只",
+      "expect_action": "new",
+      "action": "new",
+      "action_ok": true,
+      "changes": [],
+      "source_shown": false,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:20",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:20",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "mem07",
+      "type": "no_prefs",
+      "turn": "还是老样子",
+      "expect_action": "new",
+      "action": "new",
+      "action_ok": true,
+      "changes": [],
+      "source_shown": false,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "limit:10"
+      ],
+      "predicted_slots": [
+        "limit:10"
+      ]
+    }
+  ],
+  "backtest_rows": [
+    {
+      "id": "bt01",
+      "text": "按60日涨幅排序，找10只",
+      "eligible": true,
+      "reasons": [],
+      "n_selected": 10,
+      "n_evaluated": 10,
+      "n_missing_price": 0,
+      "avg_return_pct": -31.84,
+      "median_return_pct": -33.4,
+      "benchmark_return_pct": -10.31,
+      "excess_return_pct": -21.54,
+      "win_rate": 0.0,
+      "worst_return_pct": -42.73,
+      "downside_ratio": 1.0,
+      "max_drawdown_pct": null,
+      "drawdown_note": "仅有两个时点快照，没有日频净值路径，无法计算组合最大回撤；以下提供区间最差个股收益与下跌占比作为风险参考。",
+      "caveats": [
+        "仅使用两个快照（基线 2026-10-09 → 当前 2026-12-14）构成一个区间，样本期短，结果仅用于演示。",
+        "价格取自两期快照的 price 字段，未做跨期复权校验，分红/送转可能造成误差。",
+        "仅统计期末仍在候选池的股票，期间退市或缺失的股票被剔除，存在幸存者偏差。",
+        "只保留价量/动量类条件；财务、质量、风险类条件有前视偏差，已拒绝参与回测。",
+        "不构成投资建议或收益承诺。"
+      ]
+    },
+    {
+      "id": "bt02",
+      "text": "按5日涨幅排序，找10只",
+      "eligible": true,
+      "reasons": [],
+      "n_selected": 10,
+      "n_evaluated": 10,
+      "n_missing_price": 0,
+      "avg_return_pct": -12.73,
+      "median_return_pct": -26.68,
+      "benchmark_return_pct": -10.31,
+      "excess_return_pct": -2.43,
+      "win_rate": 0.1,
+      "worst_return_pct": -45.51,
+      "downside_ratio": 0.9,
+      "max_drawdown_pct": null,
+      "drawdown_note": "仅有两个时点快照，没有日频净值路径，无法计算组合最大回撤；以下提供区间最差个股收益与下跌占比作为风险参考。",
+      "caveats": [
+        "仅使用两个快照（基线 2026-10-09 → 当前 2026-12-14）构成一个区间，样本期短，结果仅用于演示。",
+        "价格取自两期快照的 price 字段，未做跨期复权校验，分红/送转可能造成误差。",
+        "仅统计期末仍在候选池的股票，期间退市或缺失的股票被剔除，存在幸存者偏差。",
+        "只保留价量/动量类条件；财务、质量、风险类条件有前视偏差，已拒绝参与回测。",
+        "不构成投资建议或收益承诺。"
+      ]
+    },
+    {
+      "id": "bt03",
+      "text": "市值50到500亿，按60日涨幅排序，找10只",
+      "eligible": true,
+      "reasons": [],
+      "n_selected": 10,
+      "n_evaluated": 10,
+      "n_missing_price": 0,
+      "avg_return_pct": -0.64,
+      "median_return_pct": -1.43,
+      "benchmark_return_pct": -10.31,
+      "excess_return_pct": 9.67,
+      "win_rate": 0.5,
+      "worst_return_pct": -29.0,
+      "downside_ratio": 0.5,
+      "max_drawdown_pct": null,
+      "drawdown_note": "仅有两个时点快照，没有日频净值路径，无法计算组合最大回撤；以下提供区间最差个股收益与下跌占比作为风险参考。",
+      "caveats": [
+        "仅使用两个快照（基线 2026-10-09 → 当前 2026-12-14）构成一个区间，样本期短，结果仅用于演示。",
+        "价格取自两期快照的 price 字段，未做跨期复权校验，分红/送转可能造成误差。",
+        "仅统计期末仍在候选池的股票，期间退市或缺失的股票被剔除，存在幸存者偏差。",
+        "只保留价量/动量类条件；财务、质量、风险类条件有前视偏差，已拒绝参与回测。",
+        "不构成投资建议或收益承诺。"
+      ]
+    },
+    {
+      "id": "bt04",
+      "text": "半导体，按60日涨幅排序，找5只",
+      "eligible": true,
+      "reasons": [],
+      "n_selected": 5,
+      "n_evaluated": 5,
+      "n_missing_price": 0,
+      "avg_return_pct": -9.67,
+      "median_return_pct": -14.55,
+      "benchmark_return_pct": -10.31,
+      "excess_return_pct": 0.64,
+      "win_rate": 0.4,
+      "worst_return_pct": -26.78,
+      "downside_ratio": 0.6,
+      "max_drawdown_pct": null,
+      "drawdown_note": "仅有两个时点快照，没有日频净值路径，无法计算组合最大回撤；以下提供区间最差个股收益与下跌占比作为风险参考。",
+      "caveats": [
+        "仅使用两个快照（基线 2026-10-09 → 当前 2026-12-14）构成一个区间，样本期短，结果仅用于演示。",
+        "价格取自两期快照的 price 字段，未做跨期复权校验，分红/送转可能造成误差。",
+        "仅统计期末仍在候选池的股票，期间退市或缺失的股票被剔除，存在幸存者偏差。",
+        "只保留价量/动量类条件；财务、质量、风险类条件有前视偏差，已拒绝参与回测。",
+        "不构成投资建议或收益承诺。"
+      ]
+    },
+    {
+      "id": "bt05",
+      "text": "市盈率低于30，按60日涨幅排序，找10只",
+      "eligible": false,
+      "reasons": [
+        "条件字段 pe 属于财务/质量/因子类数据，存在前视偏差，不能用于价量回测",
+        "排序字段 pe 不是价量字段，请改用 ret_5_pct / ret_60_pct 等"
+      ],
+      "n_selected": 0,
+      "n_evaluated": 0,
+      "n_missing_price": 0,
+      "avg_return_pct": null,
+      "median_return_pct": null,
+      "benchmark_return_pct": null,
+      "excess_return_pct": null,
+      "win_rate": null,
+      "worst_return_pct": null,
+      "downside_ratio": null,
+      "max_drawdown_pct": null,
+      "drawdown_note": "仅有两个时点快照，没有日频净值路径，无法计算组合最大回撤；以下提供区间最差个股收益与下跌占比作为风险参考。",
+      "caveats": [
+        "仅使用两个快照（基线 2026-10-09 → 当前 2026-12-14）构成一个区间，样本期短，结果仅用于演示。",
+        "价格取自两期快照的 price 字段，未做跨期复权校验，分红/送转可能造成误差。",
+        "仅统计期末仍在候选池的股票，期间退市或缺失的股票被剔除，存在幸存者偏差。",
+        "只保留价量/动量类条件；财务、质量、风险类条件有前视偏差，已拒绝参与回测。",
+        "不构成投资建议或收益承诺。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1731 @@
+{
+  "summary": {
+    "rules": {
+      "n": 20,
+      "parse_success_rate": 1.0,
+      "slot_f1": 0.9417,
+      "slot_exact_rate": 0.85,
+      "exec_exact_rate": 0.9,
+      "exec_jaccard": 0.9214,
+      "unsupported_recall": 1.0,
+      "unsupported_fp_rate": 0.0,
+      "avg_latency_s": 0.007,
+      "total_tokens": 0
+    },
+    "llm": {
+      "n": 20,
+      "parse_success_rate": 1.0,
+      "slot_f1": 1.0,
+      "slot_exact_rate": 1.0,
+      "exec_exact_rate": 1.0,
+      "exec_jaccard": 1.0,
+      "unsupported_recall": 1.0,
+      "unsupported_fp_rate": 0.0,
+      "avg_latency_s": 0.783,
+      "total_tokens": 60981
+    },
+    "hybrid": {
+      "n": 20,
+      "parse_success_rate": 1.0,
+      "slot_f1": 1.0,
+      "slot_exact_rate": 1.0,
+      "exec_exact_rate": 1.0,
+      "exec_jaccard": 1.0,
+      "unsupported_recall": 1.0,
+      "unsupported_fp_rate": 0.0,
+      "avg_latency_s": 0.076,
+      "total_tokens": 60981
+    }
+  },
+  "rows": {
+    "rules": [
+      {
+        "id": "q01",
+        "text": "市盈率低于30，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.023,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q02",
+        "text": "市值50到500亿，ROE大于10，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q03",
+        "text": "半导体，按60日涨幅排序，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "gold_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q04",
+        "text": "股价10块以下，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q05",
+        "text": "不要银行，找3只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "gold_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "predicted_limit": 3,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q06",
+        "text": "创业板，ROE大于10",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q07",
+        "text": "我只有5000块，想找几只便宜又稳的股票",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "gold_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q08",
+        "text": "市值大于500亿，市盈率低于20",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q09",
+        "text": "小市值，找10只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q10",
+        "text": "按5日涨幅排序，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q11",
+        "text": "市值50亿以上，不要ST",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q12",
+        "text": "保险行业，PE低于15，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q13",
+        "text": "我已经有宁德时代了，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q14",
+        "text": "高股息，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "股息率/分红：当前数据快照没有该字段，无法按分红筛选"
+        ],
+        "source": "rules"
+      },
+      {
+        "id": "q15",
+        "text": "按一个月涨幅排序，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "20日涨幅：数据中没有 ret_20_pct，可用近5日或近60日替代"
+        ],
+        "source": "rules"
+      },
+      {
+        "id": "q16",
+        "text": "帮我挑几只盘子大一点、别太贵的",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 0.5,
+        "slot_exact": false,
+        "exec_exact": false,
+        "exec_jaccard": 0.4286,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q17",
+        "text": "不要那种一直亏钱的，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.007,
+        "tokens": 0,
+        "slot_f1": 0.6667,
+        "slot_exact": false,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:gt:0",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q18",
+        "text": "我想找一些水电股",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 0.6667,
+        "slot_exact": false,
+        "exec_exact": false,
+        "exec_jaccard": 0.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:10"
+        ],
+        "gold_slots": [
+          "industry:电力",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q19",
+        "text": "龙头股，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      },
+      {
+        "id": "q20",
+        "text": "科创板，市盈率低于50，找5只",
+        "mode": "rules",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.006,
+        "tokens": 0,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "rules"
+      }
+    ],
+    "llm": [
+      {
+        "id": "q01",
+        "text": "市盈率低于30，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.653,
+        "tokens": 3004,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q02",
+        "text": "市值50到500亿，ROE大于10，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.944,
+        "tokens": 3078,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q03",
+        "text": "半导体，按60日涨幅排序，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.651,
+        "tokens": 3024,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "gold_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q04",
+        "text": "股价10块以下，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.541,
+        "tokens": 3003,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q05",
+        "text": "不要银行，找3只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.751,
+        "tokens": 3013,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "gold_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "predicted_limit": 3,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q06",
+        "text": "创业板，ROE大于10",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.601,
+        "tokens": 3032,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q07",
+        "text": "我只有5000块，想找几只便宜又稳的股票",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.861,
+        "tokens": 3171,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "gold_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q08",
+        "text": "市值大于500亿，市盈率低于20",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.799,
+        "tokens": 3075,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q09",
+        "text": "小市值，找10只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.665,
+        "tokens": 3042,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q10",
+        "text": "按5日涨幅排序，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.644,
+        "tokens": 3018,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q11",
+        "text": "市值50亿以上，不要ST",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.679,
+        "tokens": 3058,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q12",
+        "text": "保险行业，PE低于15，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.943,
+        "tokens": 3038,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q13",
+        "text": "我已经有宁德时代了，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.772,
+        "tokens": 3038,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q14",
+        "text": "高股息，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.857,
+        "tokens": 3016,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "股息率/分红：当前数据快照没有该字段，无法按分红筛选"
+        ],
+        "source": "llm"
+      },
+      {
+        "id": "q15",
+        "text": "按一个月涨幅排序，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.943,
+        "tokens": 3045,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "一个月（20日）涨幅排序：当前数据没有 ret_20_pct 字段，无法按一个月涨幅排序"
+        ],
+        "source": "llm"
+      },
+      {
+        "id": "q16",
+        "text": "帮我挑几只盘子大一点、别太贵的",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.931,
+        "tokens": 3127,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:30",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q17",
+        "text": "不要那种一直亏钱的，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.927,
+        "tokens": 3016,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:gt:0",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:gt:0",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q18",
+        "text": "我想找一些水电股",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.806,
+        "tokens": 3069,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "industry:电力",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "industry:电力",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q19",
+        "text": "龙头股，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.872,
+        "tokens": 3085,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      },
+      {
+        "id": "q20",
+        "text": "科创板，市盈率低于50，找5只",
+        "mode": "llm",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.823,
+        "tokens": 3029,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "llm"
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "q01",
+        "text": "市盈率低于30，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.014,
+        "tokens": 3004,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q02",
+        "text": "市值50到500亿，ROE大于10，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.07,
+        "tokens": 3078,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:between:[50,500]",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q03",
+        "text": "半导体，按60日涨幅排序，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.068,
+        "tokens": 3024,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "gold_slots": [
+          "industry:半导体",
+          "limit:5",
+          "rank:ret_60_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q04",
+        "text": "股价10块以下，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.083,
+        "tokens": 3003,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "max_price:10"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q05",
+        "text": "不要银行，找3只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.073,
+        "tokens": 3013,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "gold_slots": [
+          "exclude_industry:银行Ⅱ",
+          "limit:3"
+        ],
+        "predicted_limit": 3,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q06",
+        "text": "创业板，ROE大于10",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.089,
+        "tokens": 3032,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "boards:gem",
+          "cond:roe:gte:10",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q07",
+        "text": "我只有5000块，想找几只便宜又稳的股票",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.084,
+        "tokens": 3171,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "gold_slots": [
+          "budget:5000",
+          "cond:pe:lte:30",
+          "cond:vol_20_pct:lte:30",
+          "limit:10",
+          "risk:exclude_high"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q08",
+        "text": "市值大于500亿，市盈率低于20",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.085,
+        "tokens": 3075,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:20",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q09",
+        "text": "小市值，找10只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.079,
+        "tokens": 3042,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:between:[20,100]",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q10",
+        "text": "按5日涨幅排序，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.088,
+        "tokens": 3018,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "gold_slots": [
+          "limit:5",
+          "rank:ret_5_pct:desc"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q11",
+        "text": "市值50亿以上，不要ST",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.09,
+        "tokens": 3058,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:total_mv_yi:gte:50",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q12",
+        "text": "保险行业，PE低于15，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.094,
+        "tokens": 3038,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:15",
+          "industry:保险Ⅱ",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q13",
+        "text": "我已经有宁德时代了，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.078,
+        "tokens": 3038,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "holding:300750",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q14",
+        "text": "高股息，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.096,
+        "tokens": 3016,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "股息率/分红：当前数据快照没有该字段，无法按分红筛选"
+        ],
+        "source": "hybrid"
+      },
+      {
+        "id": "q15",
+        "text": "按一个月涨幅排序，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.089,
+        "tokens": 3045,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": true,
+        "unsupported_hit": true,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "limit:5"
+        ],
+        "gold_slots": [
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [
+          "20日涨幅：数据中没有 ret_20_pct，可用近5日或近60日替代",
+          "一个月（20日）涨幅排序：当前数据没有 ret_20_pct 字段，无法按一个月涨幅排序"
+        ],
+        "source": "hybrid"
+      },
+      {
+        "id": "q16",
+        "text": "帮我挑几只盘子大一点、别太贵的",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.085,
+        "tokens": 3127,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:lte:30",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "cond:pe:lte:30",
+          "cond:total_mv_yi:gte:500",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q17",
+        "text": "不要那种一直亏钱的，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.061,
+        "tokens": 3016,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:pe:gt:0",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:pe:gt:0",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q18",
+        "text": "我想找一些水电股",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.066,
+        "tokens": 3069,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "industry:电力",
+          "limit:10"
+        ],
+        "gold_slots": [
+          "industry:电力",
+          "limit:10"
+        ],
+        "predicted_limit": 10,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q19",
+        "text": "龙头股，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.082,
+        "tokens": 3085,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "cond:roe:gte:10",
+          "cond:total_mv_yi:gte:500",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      },
+      {
+        "id": "q20",
+        "text": "科创板，市盈率低于50，找5只",
+        "mode": "hybrid",
+        "ok": true,
+        "error": null,
+        "latency_s": 0.05,
+        "tokens": 3029,
+        "slot_f1": 1.0,
+        "slot_exact": true,
+        "exec_exact": true,
+        "exec_jaccard": 1.0,
+        "unsupported_expected": false,
+        "unsupported_hit": false,
+        "unsupported_fp": false,
+        "predicted_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "gold_slots": [
+          "boards:star",
+          "cond:pe:lte:50",
+          "limit:5"
+        ],
+        "predicted_limit": 5,
+        "predicted_unsupported": [],
+        "source": "hybrid"
+      }
+    ]
+  }
+}

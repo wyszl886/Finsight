@@ -1,0 +1,631 @@
+{
+  "summary": {
+    "n": 16,
+    "slot_f1": 1.0,
+    "slot_exact_rate": 1.0,
+    "exec_exact_rate": 1.0,
+    "exec_jaccard": 1.0,
+    "clarify_recall": 1.0,
+    "clarify_extra_rate": 0.0,
+    "over_clarify_query_rate": 0.0,
+    "revision_accuracy": 1.0,
+    "revise_n": 8
+  },
+  "rows": [
+    {
+      "id": "m01",
+      "type": "clarify",
+      "turns": [
+        "想找便宜的股票，找5只",
+        "选低股价"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "便宜"
+      ],
+      "predicted_clarify": [
+        "便宜"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "limit:5",
+        "max_price:10"
+      ],
+      "predicted_slots": [
+        "limit:5",
+        "max_price:10"
+      ]
+    },
+    {
+      "id": "m02",
+      "type": "clarify",
+      "turns": [
+        "想找便宜的股票，找5只",
+        "选低市盈率"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "便宜"
+      ],
+      "predicted_clarify": [
+        "便宜"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m03",
+      "type": "clarify",
+      "turns": [
+        "找几只稳的股票",
+        "选低风险，找5只"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "数量",
+        "稳"
+      ],
+      "predicted_clarify": [
+        "数量",
+        "稳"
+      ],
+      "clarify_hit": 2,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "limit:5",
+        "risk:exclude_high"
+      ],
+      "predicted_slots": [
+        "limit:5",
+        "risk:exclude_high"
+      ]
+    },
+    {
+      "id": "m04",
+      "type": "clarify",
+      "turns": [
+        "按涨幅排序，找5只",
+        "按5日"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "涨幅周期"
+      ],
+      "predicted_clarify": [
+        "涨幅周期"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "limit:5",
+        "rank:ret_5_pct:desc"
+      ],
+      "predicted_slots": [
+        "limit:5",
+        "rank:ret_5_pct:desc"
+      ]
+    },
+    {
+      "id": "m05",
+      "type": "clarify",
+      "turns": [
+        "市盈率低于30，找几只",
+        "只要5只"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "数量"
+      ],
+      "predicted_clarify": [
+        "数量"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m06",
+      "type": "clarify",
+      "turns": [
+        "龙头股，找5只",
+        "综合得分前20%"
+      ],
+      "expect_actions": [
+        "new",
+        "answer"
+      ],
+      "actions": [
+        "new",
+        "answer"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "龙头"
+      ],
+      "predicted_clarify": [
+        "龙头"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:score_pct:gte:80",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:score_pct:gte:80",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m07",
+      "type": "plain",
+      "turns": [
+        "市值50到500亿，ROE大于10，找5只"
+      ],
+      "expect_actions": [
+        "new"
+      ],
+      "actions": [
+        "new"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:roe:gte:10",
+        "cond:total_mv_yi:between:[50,500]",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:roe:gte:10",
+        "cond:total_mv_yi:between:[50,500]",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m08",
+      "type": "plain",
+      "turns": [
+        "半导体，按60日涨幅排序，找5只"
+      ],
+      "expect_actions": [
+        "new"
+      ],
+      "actions": [
+        "new"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "industry:半导体",
+        "limit:5",
+        "rank:ret_60_pct:desc"
+      ],
+      "predicted_slots": [
+        "industry:半导体",
+        "limit:5",
+        "rank:ret_60_pct:desc"
+      ]
+    },
+    {
+      "id": "m09",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，找10只",
+        "太贵了"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:24",
+        "limit:10"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:24",
+        "limit:10"
+      ]
+    },
+    {
+      "id": "m10",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，找5只",
+        "不要银行"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "exclude_industry:银行Ⅱ",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "exclude_industry:银行Ⅱ",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m11",
+      "type": "revision",
+      "turns": [
+        "半导体，找5只",
+        "按5日涨幅排序"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "industry:半导体",
+        "limit:5",
+        "rank:ret_5_pct:desc"
+      ],
+      "predicted_slots": [
+        "industry:半导体",
+        "limit:5",
+        "rank:ret_5_pct:desc"
+      ]
+    },
+    {
+      "id": "m12",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，找10只",
+        "只要3只"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "limit:3"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "limit:3"
+      ]
+    },
+    {
+      "id": "m13",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，找5只",
+        "再加上ROE大于10"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "cond:roe:gte:10",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "cond:roe:gte:10",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m14",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，ROE大于10，找5只",
+        "去掉市盈率条件"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:roe:gte:10",
+        "limit:5"
+      ],
+      "predicted_slots": [
+        "cond:roe:gte:10",
+        "limit:5"
+      ]
+    },
+    {
+      "id": "m15",
+      "type": "revision",
+      "turns": [
+        "市盈率低于30，找5只",
+        "不要风险太高的"
+      ],
+      "expect_actions": [
+        "new",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [],
+      "predicted_clarify": [],
+      "clarify_hit": 0,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "cond:pe:lte:30",
+        "limit:5",
+        "risk:exclude_high"
+      ],
+      "predicted_slots": [
+        "cond:pe:lte:30",
+        "limit:5",
+        "risk:exclude_high"
+      ]
+    },
+    {
+      "id": "m16",
+      "type": "mixed",
+      "turns": [
+        "想找便宜的股票，找10只",
+        "选低股价",
+        "再便宜点"
+      ],
+      "expect_actions": [
+        "new",
+        "answer",
+        "revise"
+      ],
+      "actions": [
+        "new",
+        "answer",
+        "revise"
+      ],
+      "actions_exact": true,
+      "expected_clarify": [
+        "便宜"
+      ],
+      "predicted_clarify": [
+        "便宜"
+      ],
+      "clarify_hit": 1,
+      "clarify_false": 0,
+      "clarify_missed": 0,
+      "errors": [],
+      "ok": true,
+      "slot_f1": 1.0,
+      "slot_exact": true,
+      "exec_exact": true,
+      "exec_jaccard": 1.0,
+      "gold_slots": [
+        "limit:10",
+        "max_price:8"
+      ],
+      "predicted_slots": [
+        "limit:10",
+        "max_price:8"
+      ]
+    }
+  ]
+}

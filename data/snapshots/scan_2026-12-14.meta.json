@@ -1,0 +1,71 @@
+{
+  "trade_date": "2026-12-14",
+  "generated_at": "2026-12-14T21:34:24",
+  "universe": 5582,
+  "after_filters": 3665,
+  "scored": 3665,
+  "dropped_insufficient_data": 0,
+  "filter_stats": {
+    "ST/退市": 194,
+    "北交所": 356,
+    "停牌/无最新行情": 3,
+    "股价超出范围": 72,
+    "市值下限": 332,
+    "上市天数不足": 82,
+    "成交额下限": 878
+  },
+  "weights": {
+    "momentum_60": 0.12,
+    "momentum_20": 0.08,
+    "reversal_5": 0.1,
+    "volatility_20": 0.1,
+    "turnover_20": 0.08,
+    "trend_ma": 0.07,
+    "value_pe": 0.1,
+    "value_pb": 0.08,
+    "quality_roe": 0.12,
+    "quality_gross_margin": 0.07,
+    "growth_profit": 0.08
+  },
+  "factor_categories": {
+    "momentum_60": "momentum",
+    "momentum_20": "momentum",
+    "reversal_5": "momentum",
+    "volatility_20": "risk",
+    "turnover_20": "risk",
+    "trend_ma": "technical",
+    "value_pe": "value",
+    "value_pb": "value",
+    "quality_roe": "quality",
+    "quality_gross_margin": "quality",
+    "growth_profit": "growth"
+  },
+  "factor_labels": {
+    "momentum_60": "60日动量",
+    "momentum_20": "20日动量",
+    "reversal_5": "5日反转",
+    "volatility_20": "20日波动率",
+    "turnover_20": "20日换手率",
+    "trend_ma": "均线趋势",
+    "value_pe": "市盈率",
+    "value_pb": "市净率",
+    "quality_roe": "ROE",
+    "quality_gross_margin": "毛利率",
+    "growth_profit": "净利润增速"
+  },
+  "params": {
+    "normalize": "rank_normal",
+    "neutralize_industry": true,
+    "winsorize_mad": 3.0,
+    "min_coverage": 0.6
+  },
+  "report_period": "20260930",
+  "category_labels": {
+    "momentum": "动量",
+    "value": "估值",
+    "quality": "质量",
+    "growth": "成长",
+    "risk": "风险",
+    "technical": "技术面"
+  }
+}

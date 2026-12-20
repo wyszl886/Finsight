@@ -1,0 +1,7 @@
+{"id":"mem01","type":"recall","history":["我只有5000块，想找几只便宜又稳的股票"],"turn":"还是老样子，市盈率低于20，找5只","expect_action":"recall","gold":{"conditions":[{"field":"pe","op":"lte","value":20}],"risk":{"exclude_high":true},"constraints":{"budget":5000},"limit":5}}
+{"id":"mem02","type":"recall","history":["不要银行，找5只"],"turn":"按之前偏好，创业板，找5只","expect_action":"recall","gold":{"universe":{"boards":["gem"],"exclude_industries":["银行Ⅱ"]},"limit":5}}
+{"id":"mem03","type":"recall","history":["我已经有宁德时代了，找5只"],"turn":"照旧，市盈率低于30，找5只","expect_action":"recall","gold":{"conditions":[{"field":"pe","op":"lte","value":30}],"constraints":{"holdings_exclude":["300750"]},"limit":5}}
+{"id":"mem04","type":"recall","history":["不要银行，找5只","不要银行，找5只"],"turn":"老样子，按60日涨幅排序，找5只","expect_action":"recall","gold":{"universe":{"exclude_industries":["银行Ⅱ"]},"ranking":{"by":"ret_60_pct","order":"desc"},"limit":5}}
+{"id":"mem05","type":"recall","history":["我只有5000块，不要银行，找5只"],"turn":"还是老样子，银行，市盈率低于10，找5只","expect_action":"recall","gold":{"universe":{"industries":["银行Ⅱ"]},"conditions":[{"field":"pe","op":"lte","value":10}],"constraints":{"budget":5000},"limit":5}}
+{"id":"mem06","type":"no_cue","history":["我只有5000块，不要银行，找5只"],"turn":"市盈率低于20，找5只","expect_action":"new","gold":{"conditions":[{"field":"pe","op":"lte","value":20}],"limit":5}}
+{"id":"mem07","type":"no_prefs","history":[],"turn":"还是老样子","expect_action":"new","gold":{"limit":10}}

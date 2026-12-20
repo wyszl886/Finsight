@@ -1,0 +1,12 @@
+{"id":"mh01","type":"clarify","turns":["想找几只安安稳稳的股票","选低波动，5只"],"expect_actions":["new","answer"],"expect_clarify":["稳","数量"],"gold":{"conditions":[{"field":"vol_20_pct","op":"lte","value":30}],"limit":5}}
+{"id":"mh02","type":"clarify","turns":["想找几只便宜货，找5只","看低股价"],"expect_actions":["new","answer"],"expect_clarify":["便宜"],"gold":{"constraints":{"max_price":10},"limit":5}}
+{"id":"mh03","type":"clarify","turns":["按涨幅排序，找4只","最近一周"],"expect_actions":["new","answer"],"expect_clarify":["涨幅周期"],"gold":{"ranking":{"by":"ret_5_pct","order":"desc"},"limit":4}}
+{"id":"mh04","type":"clarify","turns":["找只龙头股看看，找5只","要综合评分前20%"],"expect_actions":["new","answer"],"expect_clarify":["龙头"],"gold":{"conditions":[{"field":"score_pct","op":"gte","value":80}],"limit":5}}
+{"id":"mh05","type":"clarify","turns":["市盈率低于25，给我来几只","来5只"],"expect_actions":["new","answer"],"expect_clarify":["数量"],"gold":{"conditions":[{"field":"pe","op":"lte","value":25}],"limit":5}}
+{"id":"mh06","type":"revision","turns":["创业板，市净率低于3，找10只","还是太贵了些"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"universe":{"boards":["gem"]},"conditions":[{"field":"pb","op":"lte","value":2.4}],"limit":10}}
+{"id":"mh07","type":"revision","turns":["股价12元以下，找5只","放宽一点"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"constraints":{"max_price":15},"limit":5}}
+{"id":"mh08","type":"revision","turns":["白酒，找5只","再加上换手率小于3"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"universe":{"industries":["白酒Ⅱ"]},"conditions":[{"field":"turnover_20","op":"lte","value":3}],"limit":5}}
+{"id":"mh09","type":"revision","turns":["市盈率低于25，毛利率大于30，找5只","把毛利率条件删掉"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"conditions":[{"field":"pe","op":"lte","value":25}],"limit":5}}
+{"id":"mh10","type":"revision","turns":["半导体，找10只","只留3只就行"],"expect_actions":["new","revise"],"expect_clarify":[],"gold":{"universe":{"industries":["半导体"]},"limit":3}}
+{"id":"mh11","type":"mixed","turns":["有没有便宜点的股票，找8只","按市盈率看看","再便宜一点吧"],"expect_actions":["new","answer","revise"],"expect_clarify":["便宜"],"gold":{"conditions":[{"field":"pe","op":"lte","value":24}],"limit":8}}
+{"id":"mh12","type":"memory","history":["我只有12000块，不要地产，找5只"],"turns":["还是老样子，毛利率大于25，找5只"],"expect_actions":["recall"],"expect_clarify":[],"gold":{"universe":{"exclude_industries":["房地产开发","房地产服务"]},"conditions":[{"field":"gross_margin","op":"gte","value":25}],"constraints":{"budget":12000},"limit":5}}

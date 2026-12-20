@@ -1,0 +1,7 @@
+{
+  "snapshot": "snapshots/scan_2026-12-14.parquet",
+  "meta": "snapshots/scan_2026-12-14.meta.json",
+  "trade_date": "2026-12-14",
+  "sha256": "a24864e184350c5248e08554b00cded31b0db16630afb692ead0fd69a55163d5",
+  "activated_at": "2026-12-14T21:34:25"
+}
