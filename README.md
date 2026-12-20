@@ -39,7 +39,13 @@ data/            数据快照（当前 2026-12-14；基线 2026-10-09 保留）
 eval/            评测集（dev / test / holdout .jsonl）与评测脚本
 reports/         评测结果（eval_stage3/4/5/6、eval_holdout 的 .md / .json）
 scripts/         环境与连通性自检、数据更新、打包脚本
+paper/           课程论文 PDF 与 5 分钟答辩 PPT
 ```
+
+## 论文与答辩材料
+
+- [课程论文 PDF：FinSight: A Hybrid Natural-Language Agent for Auditable Stock Screening](paper/FinSight-A-Hybrid-Natural-Language-Agent-for-Auditable-Stock-Screening.pdf)
+- [5 分钟答辩 PPT](paper/FinSight-5分钟答辩.pptx)
 
 ## 环境准备
 
