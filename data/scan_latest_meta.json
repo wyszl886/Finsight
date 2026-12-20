@@ -1,18 +1,18 @@
 {
-  "trade_date": "2026-10-09",
-  "generated_at": "2026-10-11T11:43:33",
-  "universe": 5573,
-  "after_filters": 3931,
-  "scored": 3931,
+  "trade_date": "2026-12-14",
+  "generated_at": "2026-12-14T21:34:24",
+  "universe": 5582,
+  "after_filters": 3665,
+  "scored": 3665,
   "dropped_insufficient_data": 0,
   "filter_stats": {
-    "ST/退市": 202,
-    "北交所": 346,
-    "停牌/无最新行情": 10,
-    "股价超出范围": 31,
-    "市值下限": 95,
-    "上市天数不足": 93,
-    "成交额下限": 865
+    "ST/退市": 194,
+    "北交所": 356,
+    "停牌/无最新行情": 3,
+    "股价超出范围": 72,
+    "市值下限": 332,
+    "上市天数不足": 82,
+    "成交额下限": 878
   },
   "weights": {
     "momentum_60": 0.12,
@@ -59,7 +59,7 @@
     "winsorize_mad": 3.0,
     "min_coverage": 0.6
   },
-  "report_period": "20260630",
+  "report_period": "20260930",
   "category_labels": {
     "momentum": "动量",
     "value": "估值",
